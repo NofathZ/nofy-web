@@ -56,7 +56,7 @@ p{font-size:16px}
 
 /* The notch demo */
 .notch{position:relative;z-index:2;background:#000;border-radius:0 0 26px 26px;width:min(640px,calc(100% - 32px));margin:-40px auto 0;padding:48px 24px 16px;box-shadow:0 12px 60px #0009;transition:width .45s cubic-bezier(.3,.9,.3,1),padding .45s,border-radius .45s}
-.notch:before,.notch:after{content:"";position:absolute;top:0;width:14px;height:14px;background:radial-gradient(circle at 0 100%,transparent 13.5px,#000 14px)}
+.notch:before,.notch:after{content:"";position:absolute;top:0;width:14px;height:14px;background:radial-gradient(circle at 100% 100%,transparent 13.5px,#000 14px)}
 .notch:before{left:-14px;transform:scaleX(-1)}
 .notch:after{right:-14px}
 .notch-body{display:block;transition:opacity .2s}
