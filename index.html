@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nofy – a Dynamic Island for Macs without a notch</title>
+<meta name="description" content="Nofy puts a Dynamic Island–style pill at the top of your Mac. Now Playing, Shelf and Clipboard history, on Mac mini, Mac Studio and external displays. Private by design.">
+<meta name="theme-color" content="#050509">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/assets/icon.svg" alt="" width="35" height="35">Nofy</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <button class="button small" type="button" data-open-install>Get Nofy <span aria-hidden="true">↗</span></button>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>0.2.0 Preview</span><span class="sep">·</span><span>Apple silicon, macOS 14+</span></p>
+        <h1>The notch your Mac <span>never had.</span></h1>
+        <p class="hero-description">A small pill at the top of your screen. Hover it to see what's playing, keep files handy and copy things again. Made for Mac mini, Mac Studio and external displays.</p>
+        <div class="actions">
+          <button class="button" type="button" data-open-install>Download for Mac <span aria-hidden="true">↓</span></button>
+          <a class="text-link" href="#demo">Try the demo <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="demo">
+        <div class="orbital-line" aria-hidden="true"></div>
+        <div class="orbital-line second" aria-hidden="true"></div>
+        <div class="desktop-top" aria-hidden="true">
+          <div class="desktop-apps"><span class="apple-mark"></span><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span></div>
+          <div class="desktop-right"><span>Sun 13 Dec</span><span>9:41</span></div>
+        </div>
+
+        <div class="notch collapsed" id="notch" role="group" aria-label="Interactive demo of the Nofy island">
+          <div class="notch-compact" aria-hidden="true">
+            <span></span>
+            <span class="waves"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="notch-body">
+            <div class="panel" data-panel="home" id="panel-home" role="tabpanel">
+              <div class="widget-pair">
+                <div class="widget">
+                  <p class="widget-title">Now Playing</p>
+                  <div class="music-head">
+                    <div class="album" aria-hidden="true"></div>
+                    <div><div class="song">Slow Light</div><div class="artist">Sample Artist</div></div>
+                  </div>
+                  <div class="track-bar" aria-hidden="true"></div>
+                  <div class="track-time" aria-hidden="true"><span>1:24</span><span>3:40</span></div>
+                </div>
+                <div class="widget">
+                  <p class="widget-title">Shelf</p>
+                  <div class="tiles" aria-hidden="true"><span>PDF</span><span>PNG</span><span>+3</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel" data-panel="music" id="panel-music" role="tabpanel" hidden>
+              <div class="music-page">
+                <div class="album big" aria-hidden="true"></div>
+                <div class="music-meta">
+                  <div class="song large">Slow Light</div>
+                  <div class="artist">Sample Artist · Music</div>
+                  <div class="controls" aria-hidden="true"><span>⏮</span><span class="play">⏸</span><span>⏭</span></div>
+                </div>
+              </div>
+              <div class="wave-line" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="panel" data-panel="shelf" id="panel-shelf" role="tabpanel" hidden>
+              <div class="tray-tabs" aria-hidden="true"><span class="on">Inbox</span><span>Design</span><span>+</span></div>
+              <div class="file-grid" aria-hidden="true"><span>📄 Brief.pdf</span><span>🖼 Mockup.png</span><span>📎 Notes.txt</span></div>
+            </div>
+            <div class="panel" data-panel="clipboard" id="panel-clipboard" role="tabpanel" hidden>
+              <div class="clip-grid" aria-hidden="true">
+                <div class="clip latest"><small>Latest</small>hello@example.com</div>
+                <div class="clip">Meeting at 10:30</div>
+                <div class="clip">https://example.com</div>
+                <div class="clip">Invoice #2041</div>
+              </div>
+            </div>
+            <div class="dock" role="tablist" aria-label="Island pages">
+              <button type="button" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">Home</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="panel-music" data-tab="music">Now Playing</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="panel-shelf" data-tab="shelf">Shelf</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="panel-clipboard" data-tab="clipboard">Clipboard</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-caption">
+          <span id="stage-hint">Hover over the notch, or tap it, to open.</span>
+          <button class="demo-toggle" type="button" id="demo-toggle" aria-expanded="false" aria-controls="notch">Open</button>
+        </div>
+      </div>
+      <p class="stage-note"><span>An illustration with sample data, not a screenshot.</span><span>Runs on your Mac only.</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">Features</p><h2>Stay in the flow.</h2></div>
+        <p>See a song, drop a file or copy something again without switching windows.</p>
+      </div>
+      <div class="feature-spread">
+        <article>
+          <div class="mini-visual">
+            <div class="spectrum" aria-hidden="true"><i style="--h:28px;--d:-.1s"></i><i style="--h:54px;--d:-.4s"></i><i style="--h:40px;--d:-.7s"></i><i style="--h:70px;--d:-1s"></i><i style="--h:34px;--d:-1.3s"></i><i style="--h:58px;--d:-.2s"></i><i style="--h:24px;--d:-.6s"></i><i style="--h:46px;--d:-.9s"></i></div>
+            <span class="visual-label">Now Playing</span>
+          </div>
+          <p class="feature-number">01</p>
+          <h3>See and control what's playing</h3>
+          <p>Track, artwork and play, pause, previous and next for Apple Music and the Spotify desktop app. The slim pill shows moving bars while music plays.</p>
+          <p class="footnote">Browser media such as YouTube is not supported yet.</p>
+        </article>
+        <article>
+          <div class="mini-visual">
+            <div class="mini-tiles" aria-hidden="true"><span>PDF</span><span class="pin">PNG</span><span>ZIP</span><span>+4</span></div>
+            <span class="visual-label">Shelf</span>
+          </div>
+          <p class="feature-number">02</p>
+          <h3>Keep files on a Shelf</h3>
+          <p>Drop files on the island and drag them out again. Sort them into up to 12 named trays and pin the ones you want to keep at the front.</p>
+          <p class="footnote">Removing a file from the Shelf never deletes the original.</p>
+        </article>
+        <article>
+          <div class="mini-visual">
+            <div class="mini-clips" aria-hidden="true"><span class="latest">Latest</span><span></span><span></span></div>
+            <span class="visual-label">Clipboard</span>
+          </div>
+          <p class="feature-number">03</p>
+          <h3>Copy things again</h3>
+          <p>Your recent copies sit in two columns. Click one to copy it again. Items marked concealed or transient, such as passwords, are never stored.</p>
+          <p class="footnote">History stays in memory unless you turn on saving in Settings.</p>
+        </article>
+        <article>
+          <div class="mini-visual">
+            <div class="mini-home" aria-hidden="true"><span>Now Playing</span><span>Shelf</span></div>
+            <span class="visual-label">Home</span>
+          </div>
+          <p class="feature-number">04</p>
+          <h3>Build your Home</h3>
+          <p>Pick two widgets for Home from Now Playing, Clipboard and Shelf, or use a preset. A widget whose feature is off tells you so.</p>
+          <p class="footnote">Choose slots and presets in Settings.</p>
+        </article>
+      </div>
+
+      <div class="detail-row">
+        <div><h3>No notch needed</h3><p>It sits flush against the top edge like a notch and hides in full-screen apps.</p></div>
+        <div><h3>Hover or click</h3><p>Open it after a short hover, or switch to click in Settings. It never takes keyboard focus.</p></div>
+        <div><h3>Respects Reduce Motion</h3><p>With Reduce Motion on, the island fades instead of springing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="quiet-strip">
+        <div>
+          <p class="eyebrow">Privacy</p>
+          <h2>Your Mac, your call.</h2>
+          <p>Nofy makes no network calls and collects nothing. No account, no analytics, no telemetry, no crash reporting.</p>
+        </div>
+        <ul class="quiet-list">
+          <li><span aria-hidden="true">✓</span>Clipboard history stays in memory by default</li>
+          <li><span aria-hidden="true">✓</span>Concealed and transient items are never stored</li>
+          <li><span aria-hidden="true">✓</span>Shelf keeps file paths, not copies of your files</li>
+          <li><span aria-hidden="true">✓</span>This site has no cookies, trackers or third-party scripts</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq">
+      <div><p class="eyebrow">Support</p><h2>Questions?</h2></div>
+      <div class="faq-list">
+        <details><summary>What Mac do I need?</summary><p>An Apple silicon Mac running macOS 14 or later. It works with or without a notch, but it is designed for screens without one.</p></details>
+        <details><summary>How do I install it?</summary><p>Download the app, open it and drag Nofy into Applications. Nofy is signed locally and not notarized by Apple, so macOS shows a warning the first time. Right-click the app and choose Open to approve it.</p></details>
+        <details><summary>What permissions does it use?</summary><p>Now Playing asks for Automation access so it can talk to Music and Spotify. Nothing else is requested. Without it the island still works and Now Playing stays empty.</p></details>
+        <details><summary>Which music apps work?</summary><p>Apple Music and the Spotify desktop app. Browser media such as YouTube is not supported yet.</p></details>
+        <details><summary>Does it need the internet?</summary><p>No. Nofy makes no network calls.</p></details>
+        <details><summary>Is this a finished release?</summary><p>No. It is a preview, version 0.2.0. Expect rough edges, and check the release notes for what changed.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <img src="/assets/icon.svg" alt="" width="64" height="64">
+      <h2>Give your Mac a notch.</h2>
+      <button class="button" type="button" data-open-install>Download Nofy <span aria-hidden="true">↓</span></button>
+      <p>0.2.0 Preview · Apple silicon · macOS 14+</p>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer class="site-footer">
+    <span>Nofy · Made by Nofath</span>
+    <div class="footer-links">
+      <a href="https://github.com/NofathZ/nofy" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/NofathZ/nofy/blob/master/CHANGELOG.md" rel="noopener">Release notes ↗</a>
+    </div>
+  </footer>
+</div>
+
+<dialog class="dialog" id="install" aria-labelledby="install-title">
+  <div class="dialog-top">
+    <img src="/assets/icon.svg" alt="" width="48" height="48">
+    <button class="dialog-close" type="button" data-close-install aria-label="Close">×</button>
+  </div>
+  <h2 id="install-title">Get Nofy.</h2>
+  <ul class="download-facts">
+    <li><span>Version</span>0.2.0 Preview</li>
+    <li><span>Requires</span>Apple silicon · macOS 14+</li>
+    <li><span>Works</span>with or without a notch</li>
+  </ul>
+  <p class="notice">Locally signed, not Apple-notarized. macOS may ask for approval before opening this preview.</p>
+  <a class="button" href="https://github.com/NofathZ/nofy/releases" rel="noopener">Go to GitHub Releases ↗</a>
+  <p class="small">Downloads come only from tagged releases of the Nofy repository. If no release is listed yet, the first one is coming soon.</p>
+</dialog>
+</body>
+</html>

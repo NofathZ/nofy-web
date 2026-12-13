@@ -1,0 +1,4 @@
+title = "nofy-web gitleaks config"
+
+[extend]
+useDefault = true
